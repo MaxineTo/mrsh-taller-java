@@ -1,0 +1,17 @@
+meta {
+  name: No encontrado
+  type: http
+  seq: 5
+}
+
+get {
+  url: http://localhost:8080/api/productos/999
+  body: none
+  auth: none
+}
+
+tests {
+  test("Estado HTTP 404", function() {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

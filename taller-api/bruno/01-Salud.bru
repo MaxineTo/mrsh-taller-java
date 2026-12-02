@@ -1,0 +1,17 @@
+meta {
+  name: Salud
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:8080/actuator/health
+  body: none
+  auth: none
+}
+
+tests {
+  test("Estado HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

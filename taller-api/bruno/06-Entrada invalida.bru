@@ -1,0 +1,21 @@
+meta {
+  name: Entrada invalida
+  type: http
+  seq: 6
+}
+
+post {
+  url: http://localhost:8080/api/productos
+  body: json
+  auth: none
+}
+
+body:json {
+  {"nombre":""}
+}
+
+tests {
+  test("Estado HTTP 400", function() {
+    expect(res.getStatus()).to.equal(400);
+  });
+}
