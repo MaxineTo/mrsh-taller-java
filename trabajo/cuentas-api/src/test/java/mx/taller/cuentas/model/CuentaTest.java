@@ -47,9 +47,8 @@ public class CuentaTest {
             () -> assertThrows(DatoInvalidoException.class,
                 () -> new Cuenta("1000000000", null, new BigDecimal("100.00"))),
             () -> assertThrows(DatoInvalidoException.class,
-                () -> new Cuenta("1000000000", "  ", new BigDecimal("100.00")))
-    ); 
-}
+                () -> new Cuenta("1000000000", "  ", new BigDecimal("100.00")))); 
+    }
 
     @Test
     @DisplayName("Ciclo 3: Saldo inicial negativo es inválido.")
