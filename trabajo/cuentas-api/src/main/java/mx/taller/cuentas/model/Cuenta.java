@@ -3,8 +3,8 @@ package mx.taller.cuentas.model;
 import java.math.BigDecimal;
 
 import lombok.Getter;
-import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.DatoInvalidoException;
+import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
 
 public class Cuenta {
