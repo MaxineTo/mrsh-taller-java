@@ -6,12 +6,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+
 public class NumeroCuentaServiceImplTest {
 
 	private NumeroCuentaServiceImpl service;
 
 	@BeforeEach
-	void setUp() {
+        @SuppressWarnings("unused")
+	void setUp() { // Can be false warning bc I don't call it myself, it's called by JUnit.
 		service = new NumeroCuentaServiceImpl();
 	}
 
