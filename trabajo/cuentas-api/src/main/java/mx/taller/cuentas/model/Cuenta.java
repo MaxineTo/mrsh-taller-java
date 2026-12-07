@@ -31,6 +31,10 @@ public class Cuenta {
     }
 
     public void cargar(BigDecimal monto) {
+        // Ciclo 7
+        if (monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new MontoInvalidoException("El monto a cargar debe ser mayor que cero");
+        }
         if (monto.compareTo(saldo) > 0) {
             throw new SaldoInsuficienteException("Saldo insuficiente");
         }
