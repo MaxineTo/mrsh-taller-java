@@ -64,4 +64,25 @@ public class CuentaTest {
         assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("150.00")));
     }
 
+    @Test
+    @DisplayName("Ciclo 5: Abonar cero o negativo es inválido y no cambia el saldo.")
+    void abonarMontoNoPositivoEsInvalido() {
+        assertAll(
+            () -> {
+                assertThrows(MontoInvalidoException.class,
+                    () -> cuenta.abonar(BigDecimal.ZERO));
+                assertSaldo("100.00");
+            },
+            () -> {
+                assertThrows(MontoInvalidoException.class,
+                    () -> cuenta.abonar(new BigDecimal("-0.01")));
+                assertSaldo("100.00");
+            }
+        );
+    }
+
+    private void assertSaldo(String saldoEsperado) {
+        assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal(saldoEsperado)));
+    }
+
 }
