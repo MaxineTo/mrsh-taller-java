@@ -37,6 +37,11 @@ public class Cuenta {
         saldo = saldo.subtract(monto);
     }
     public void abonar(BigDecimal monto) {
+        
+        // Ciclo 5
+        if (monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new MontoInvalidoException("El monto a abonar debe ser mayor que cero");
+        }
         saldo = saldo.add(monto);
     }
 
