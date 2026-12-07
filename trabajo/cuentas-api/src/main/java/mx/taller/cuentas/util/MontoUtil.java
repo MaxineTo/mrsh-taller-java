@@ -1,7 +1,6 @@
 package mx.taller.cuentas.util;
 
 import java.math.BigDecimal;
-
 import mx.taller.cuentas.exception.MontoInvalidoException;
 
 public final class MontoUtil {

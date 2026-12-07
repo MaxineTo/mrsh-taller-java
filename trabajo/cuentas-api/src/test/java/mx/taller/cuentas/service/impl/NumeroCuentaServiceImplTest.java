@@ -3,33 +3,35 @@ package mx.taller.cuentas.service.impl;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+class NumeroCuentaServiceImplTest {
 
-public class NumeroCuentaServiceImplTest {
+    private NumeroCuentaServiceImpl servicio;
 
-	private NumeroCuentaServiceImpl service;
+    @BeforeEach
+    void preparar() {
+        servicio = new NumeroCuentaServiceImpl();
+    }
 
-	@BeforeEach
-        @SuppressWarnings("unused")
-	void setUp() { // Can be false warning bc I don't call it myself, it's called by JUnit.
-		service = new NumeroCuentaServiceImpl();
-	}
+    @Test
+    @DisplayName("El número tiene exactamente 10 dígitos")
+    void siguienteTieneDiezDigitos() {
+        String numero = servicio.siguiente();
 
-	@Test
-	void siguienteDevuelveNumeroDeDiezDigitos() {
-		String numero = service.siguiente();
+        assertTrue(numero.matches("\\d{10}"), "Se esperaban 10 dígitos y llegó: " + numero);
+    }
 
-		assertTrue(numero.matches("\\d{10}"));
-	}
+    @Test
+    @DisplayName("Dos llamadas seguidas dan números distintos y consecutivos")
+    void siguienteDaNumerosConsecutivos() {
+        long primero = Long.parseLong(servicio.siguiente());
+        long segundo = Long.parseLong(servicio.siguiente());
 
-	@Test
-	void siguientesNumerosSonDistintosYConsecutivos() {
-		String primero = service.siguiente();
-		String segundo = service.siguiente();
-
-		assertNotEquals(primero, segundo);
-		assertEquals(Long.parseLong(primero) + 1, Long.parseLong(segundo));
-	}
+        assertNotEquals(primero, segundo);
+        assertEquals(primero + 1, segundo);
+    }
 }

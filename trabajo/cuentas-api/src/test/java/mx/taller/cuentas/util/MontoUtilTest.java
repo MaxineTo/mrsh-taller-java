@@ -1,10 +1,11 @@
 package mx.taller.cuentas.util;
 
-import java.math.BigDecimal;
-
-import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.math.BigDecimal;
+
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import mx.taller.cuentas.exception.DatoInvalidoException;
@@ -13,25 +14,22 @@ import mx.taller.cuentas.exception.MontoInvalidoException;
 class MontoUtilTest {
 
     @Test
+    @DisplayName("Refactor: un monto mayor que cero es válido")
     void montoPositivoEsValido() {
-        assertDoesNotThrow(() -> MontoUtil.validarPositivo(new BigDecimal("1.00")));
+        assertDoesNotThrow(() -> MontoUtil.validarPositivo(new BigDecimal("0.01")));
     }
 
     @Test
-    void ceroNegativoYNuloLanzanMontoInvalidoException() {
-        assertAll(
-            () -> assertThrows(MontoInvalidoException.class,
-                () -> MontoUtil.validarPositivo(BigDecimal.ZERO)),
-            () -> assertThrows(MontoInvalidoException.class,
-                () -> MontoUtil.validarPositivo(new BigDecimal("-0.01"))),
-            () -> assertThrows(MontoInvalidoException.class,
-                () -> MontoUtil.validarPositivo(null))
-        );
+    @DisplayName("Refactor: cero, un monto negativo o nulo son inválidos")
+    void montoNoPositivoEsInvalido() {
+        assertThrows(MontoInvalidoException.class, () -> MontoUtil.validarPositivo(BigDecimal.ZERO));
+        assertThrows(MontoInvalidoException.class, () -> MontoUtil.validarPositivo(new BigDecimal("-5")));
+        assertThrows(MontoInvalidoException.class, () -> MontoUtil.validarPositivo(null));
     }
 
     @Test
-    void montoInvalidoExceptionEsDatoInvalidoException() {
-        assertThrows(DatoInvalidoException.class,
-            () -> MontoUtil.validarPositivo(BigDecimal.ZERO));
+    @DisplayName("Refactor: un monto inválido también es un dato inválido (jerarquía)")
+    void montoInvalidoEsUnDatoInvalido() {
+        assertThrows(DatoInvalidoException.class, () -> MontoUtil.validarPositivo(BigDecimal.ZERO));
     }
 }
