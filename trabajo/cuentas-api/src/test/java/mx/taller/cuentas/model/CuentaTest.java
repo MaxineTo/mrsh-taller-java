@@ -91,6 +91,23 @@ public class CuentaTest {
         assertSaldo("70.00");
     }
 
+    @Test
+    @DisplayName("Ciclo 7: Cargar cero o negativo es inválido y no cambia el saldo.")
+    void cargarMontoNoPositivoEsInvalido() {
+        assertAll(
+            () -> {
+                assertThrows(MontoInvalidoException.class,
+                    () -> cuenta.cargar(BigDecimal.ZERO));
+                assertSaldo("100.00");
+            },
+            () -> {
+                assertThrows(MontoInvalidoException.class,
+                    () -> cuenta.cargar(new BigDecimal("-0.01")));
+                assertSaldo("100.00");
+            }
+        );
+    }
+
     private void assertSaldo(String saldoEsperado) {
         assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal(saldoEsperado)));
     }
