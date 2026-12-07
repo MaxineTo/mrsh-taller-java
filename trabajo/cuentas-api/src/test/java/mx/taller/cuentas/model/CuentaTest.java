@@ -81,6 +81,16 @@ public class CuentaTest {
         );
     }
 
+    // No rojo en test porque la lógica de negocio ya está implementada en la clase `Cuenta`. 
+    // Solo se necesita un test que verifique que la lógica funciona como se espera.
+    @Test
+    @DisplayName("Ciclo 6: Cargar 30.00 deja el saldo en 70.00.")
+    void cargarDisminuyeSaldo() {
+        cuenta.cargar(new BigDecimal("30.00"));
+
+        assertSaldo("70.00");
+    }
+
     private void assertSaldo(String saldoEsperado) {
         assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal(saldoEsperado)));
     }
