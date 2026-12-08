@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import mx.taller.cuentas.exception.CuentaNoEncontradaException;
 import mx.taller.cuentas.model.Cuenta;
 import mx.taller.cuentas.repository.CuentaRepository;
 import mx.taller.cuentas.service.CuentaService;
@@ -35,7 +36,8 @@ public class CuentaServiceImpl implements CuentaService {
 
     @Override
     public Cuenta consultar(Long id) {
-        throw new UnsupportedOperationException("Pendiente: consultar");
+        return cuentaRepository.findById(id)
+                .orElseThrow(() -> new CuentaNoEncontradaException(id));
     }
 
     @Override
@@ -45,7 +47,9 @@ public class CuentaServiceImpl implements CuentaService {
 
     @Override
     public Cuenta actualizarTitular(Long id, String titular) {
-        throw new UnsupportedOperationException("Pendiente: actualizarTitular");
+        cuentaRepository.findById(id)
+                .orElseThrow(() -> new CuentaNoEncontradaException(id));
+        throw new UnsupportedOperationException("Pendiente: actualizarTitular existente");
     }
 
     @Override
