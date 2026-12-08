@@ -19,6 +19,7 @@ public class Cuenta {
     private BigDecimal saldo;
     private EstatusCuenta estatus;
 
+    /** Ciclos 1-3: crea la cuenta, valida el titular y valida el saldo inicial. */
     public Cuenta(String numero, String titular, BigDecimal saldoInicial) {
         validarTitular(titular);
         if (saldoInicial == null || saldoInicial.compareTo(BigDecimal.ZERO) < 0) {
@@ -30,17 +31,19 @@ public class Cuenta {
         this.estatus = EstatusCuenta.ACTIVA;
     }
 
-    /** Lo asigna la capa de persistencia (módulo 6 en adelante); vale null hasta entonces. */
+    /** Ciclo 1: permite asignar el id cuando la capa de persistencia guarda la cuenta. */
     public void setId(Long id) {
         this.id = id;
     }
 
+    /** Ciclos 4 y 5: suma montos positivos y rechaza montos cero o negativos; ciclo 12 verifica que una cuenta bloqueada no abone. */
     public void abonar(BigDecimal monto) {
         MontoUtil.validarPositivo(monto);
         validarActiva();
         saldo = saldo.add(monto);
     }
 
+    /** Ciclos 6, 7 y 8: resta montos válidos, rechaza montos inválidos y detecta saldo insuficiente; ciclo 13 verifica cuentas bloqueadas. */
     public void cargar(BigDecimal monto) {
         MontoUtil.validarPositivo(monto);
         validarActiva();
@@ -50,23 +53,32 @@ public class Cuenta {
         saldo = saldo.subtract(monto);
     }
 
+    /** Ciclo 10: cambia el estatus de la cuenta a BLOQUEADA. */
     public void bloquear() {
         estatus = EstatusCuenta.BLOQUEADA;
     }
 
+    /** Ciclo 11: cambia el estatus de la cuenta a ACTIVA. */
     public void desbloquear() {
         estatus = EstatusCuenta.ACTIVA;
     }
 
+    /** Ciclos 12 y 13: impide abonar o cargar cuando la cuenta está bloqueada. */
     private void validarActiva() {
         if (estatus == EstatusCuenta.BLOQUEADA) {
             throw new CuentaBloqueadaException("La cuenta " + numero + " está bloqueada");
         }
     }
 
+    /** Ciclos 2 y 15: valida que el titular no sea nulo ni esté vacío. */
     private static void validarTitular(String titular) {
         if (titular == null || titular.isBlank()) {
             throw new DatoInvalidoException("El titular es obligatorio");
         }
+    }
+
+    /** Ciclo 14: cambia el titular de la cuenta. */
+    public void actualizarTitular(String titular) {
+        this.titular = titular;
     }
 }
