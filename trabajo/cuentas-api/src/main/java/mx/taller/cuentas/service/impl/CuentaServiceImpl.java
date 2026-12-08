@@ -47,7 +47,7 @@ public class CuentaServiceImpl implements CuentaService {
     /** P4: prueba que devuelve todas las cuentas proporcionadas por el repositorio. */
     @Override
     public List<Cuenta> listar() {
-        throw new UnsupportedOperationException("Pendiente: listar");
+        return cuentaRepository.findAll();
     }
 
     /** P5 y P6: prueba el rechazo de cuentas inexistentes y la actualización y guardado del titular. */

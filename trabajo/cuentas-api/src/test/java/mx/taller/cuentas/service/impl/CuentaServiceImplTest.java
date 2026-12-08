@@ -1,10 +1,12 @@
 package mx.taller.cuentas.service.impl;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -59,6 +61,40 @@ class CuentaServiceImplTest {
                 () -> assertEquals("Ana López", resultado.getTitular()));
         verify(numeroCuentaService).siguiente();
         verify(cuentaRepository).save(any(Cuenta.class));
+    }
+
+    @Test
+    @DisplayName("P2: consultar devuelve la cuenta encontrada")
+    void consultarDevuelveLaCuentaEncontrada() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
+        cuenta.setId(1L);
+        when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+
+        Cuenta resultado = cuentaService.consultar(1L);
+
+        assertSame(cuenta, resultado);
+    }
+
+    @Test
+    @DisplayName("P3 (R5): consultar una cuenta inexistente lanza CuentaNoEncontradaException")
+    void consultarCuentaInexistenteLanzaExcepcion() {
+        when(cuentaRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(CuentaNoEncontradaException.class,
+                () -> cuentaService.consultar(99L));
+    }
+
+    @Test
+    @DisplayName("P4: listar devuelve las cuentas del repositorio")
+    void listarDevuelveLasCuentasDelRepositorio() {
+        List<Cuenta> cuentas = List.of(
+                new Cuenta("1000000000", "Ana López", BigDecimal.ZERO),
+                new Cuenta("1000000001", "Luis Pérez", BigDecimal.ZERO));
+        when(cuentaRepository.findAll()).thenReturn(cuentas);
+
+        List<Cuenta> resultado = cuentaService.listar();
+
+        assertEquals(2, resultado.size());
     }
 
     @Test
