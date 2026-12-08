@@ -18,6 +18,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import mx.taller.cuentas.exception.CuentaConSaldoException;
 import mx.taller.cuentas.exception.CuentaNoEncontradaException;
 import mx.taller.cuentas.model.Cuenta;
 import mx.taller.cuentas.repository.CuentaRepository;
@@ -103,5 +104,17 @@ class CuentaServiceImplTest {
         cuentaService.cerrar(1L);
 
         verify(cuentaRepository).deleteById(1L);
+    }
+
+    @Test
+    @DisplayName("P9 (R6): cerrar rechaza una cuenta con saldo positivo")
+    void cerrarCuentaConSaldoPositivoLanzaExcepcion() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
+        cuenta.setId(1L);
+        when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+
+        assertThrows(CuentaConSaldoException.class,
+                () -> cuentaService.cerrar(1L));
+        verify(cuentaRepository, never()).deleteById(anyLong());
     }
 }
