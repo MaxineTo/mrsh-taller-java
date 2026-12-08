@@ -21,12 +21,14 @@ public class CuentaServiceImpl implements CuentaService {
     private final CuentaRepository cuentaRepository;
     private final NumeroCuentaService numeroCuentaService;
 
+    /** P1: crea el servicio con las interfaces necesarias para generar números y guardar cuentas. */
     public CuentaServiceImpl(CuentaRepository cuentaRepository,
             NumeroCuentaService numeroCuentaService) {
         this.cuentaRepository = cuentaRepository;
         this.numeroCuentaService = numeroCuentaService;
     }
 
+    /** P1: prueba que abre una cuenta generando su número y guardándola. */
     @Override
     public Cuenta abrir(String titular, BigDecimal saldoInicial) {
         String numero = numeroCuentaService.siguiente();
@@ -34,17 +36,20 @@ public class CuentaServiceImpl implements CuentaService {
         return cuentaRepository.save(cuenta);
     }
 
+    /** P2 y P3: prueba que consulta una cuenta existente y rechaza una inexistente con R5. */
     @Override
     public Cuenta consultar(Long id) {
         return cuentaRepository.findById(id)
                 .orElseThrow(() -> new CuentaNoEncontradaException(id));
     }
 
+    /** P4: prueba que devuelve todas las cuentas proporcionadas por el repositorio. */
     @Override
     public List<Cuenta> listar() {
         throw new UnsupportedOperationException("Pendiente: listar");
     }
 
+    /** P5 y P6: prueba el rechazo de cuentas inexistentes y la actualización y guardado del titular. */
     @Override
     public Cuenta actualizarTitular(Long id, String titular) {
         Cuenta cuenta = cuentaRepository.findById(id)
@@ -53,10 +58,15 @@ public class CuentaServiceImpl implements CuentaService {
         return cuentaRepository.save(cuenta);
     }
 
+    /** P7-P10: prueba cuentas inexistentes, cierres con saldo cero o positivo y fallos del repositorio. */
     @Override
     public void cerrar(Long id) {
-        cuentaRepository.findById(id)
+        Cuenta cuenta = cuentaRepository.findById(id)
                 .orElseThrow(() -> new CuentaNoEncontradaException(id));
-        throw new UnsupportedOperationException("Pendiente: cerrar cuenta existente");
+        if (cuenta.getSaldo().compareTo(BigDecimal.ZERO) == 0) {
+            cuentaRepository.deleteById(id);
+            return;
+        }
+        throw new UnsupportedOperationException("Pendiente: cerrar cuenta con saldo");
     }
 }
