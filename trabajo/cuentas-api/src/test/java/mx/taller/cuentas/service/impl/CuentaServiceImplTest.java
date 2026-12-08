@@ -92,4 +92,16 @@ class CuentaServiceImplTest {
                 () -> cuentaService.cerrar(99L));
         verify(cuentaRepository, never()).deleteById(anyLong());
     }
+
+    @Test
+    @DisplayName("P8: cerrar borra una cuenta con saldo cero")
+    void cerrarCuentaConSaldoCeroLaBorra() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", BigDecimal.ZERO);
+        cuenta.setId(1L);
+        when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+
+        cuentaService.cerrar(1L);
+
+        verify(cuentaRepository).deleteById(1L);
+    }
 }
