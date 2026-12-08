@@ -70,15 +70,16 @@ public class Cuenta {
         }
     }
 
-    /** Ciclos 2 y 15: valida que el titular no sea nulo ni esté vacío. */
+    /** Ciclos 2 y 15: valida una sola vez que el titular no sea nulo ni esté vacío; lo usan el constructor y actualizarTitular. */
     private static void validarTitular(String titular) {
         if (titular == null || titular.isBlank()) {
             throw new DatoInvalidoException("El titular es obligatorio");
         }
     }
 
-    /** Ciclo 14: cambia el titular de la cuenta. */
+    /** Ciclos 14 y 15: cambia el titular solo después de validar que no sea nulo ni esté vacío. */
     public void actualizarTitular(String titular) {
+        validarTitular(titular);
         this.titular = titular;
     }
 }
