@@ -147,4 +147,12 @@ class CuentaTest {
         assertEquals("La cuenta 1000000000 está bloqueada", thrown.getMessage());
         assertSaldo("100.00");
     }
+
+    @Test
+    @DisplayName("Ciclo 14: actualizarTitular cambia el titular")
+    void actualizarTitularCambiaElTitular() {
+        cuenta.actualizarTitular("Ana María López");
+
+        assertEquals("Ana María López", cuenta.getTitular());
+    }
 }

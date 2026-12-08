@@ -76,7 +76,7 @@ Igual que un ciclo del módulo 5, con dos commits:
 1. **Rojo.** Escribe **una** prueba en `CuentaServiceImplTest` (con su `@DisplayName`) y córrela con `mvn test -Dtest=CuentaServiceImplTest` o desde la vista *Testing*. Si usa una excepción nueva, créala en este paso para que compile. Debe fallar: con el esqueleto verás `UnsupportedOperationException: Pendiente: …`, y después, un mensaje de aserción o de `verify`.
 2. **Commit del rojo:** `git add trabajo/cuentas-api` y `git commit -m "Rojo PN: <nombre>"`.
 3. **Verde.** La otra escribe el **mínimo** código en `CuentaServiceImpl` para pasar esa prueba. Corre todas las de la clase.
-4. **Commit del verde:** `git add trabajo/cuentas-api` y `git commit -m "Verde PN: <nombre>"`.
+4. **Commit del verde:** `git add trabajo/cuentas-api` y `git commit -m "Verde PN: <nombre>"`.x
 
 Los commits se hacen desde la raíz del repositorio (`cd ~/Documents/taller-java`).
 
