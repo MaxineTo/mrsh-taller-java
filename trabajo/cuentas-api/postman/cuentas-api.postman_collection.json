@@ -4,7 +4,134 @@
     "description": "Colección del taller Java Full Practice. Variable baseUrl = http://localhost:8081. Los ids dependen del orden: después de reiniciar la aplicación, envía las peticiones en orden, de la 01 a la 12.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
-  "item": [],
+  "item": [
+    {
+      "name": "01 Listar cuentas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/cuentas"
+      }
+    },
+    {
+      "name": "02 Abrir cuenta con saldo",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titular\": \"Ana López\",\n  \"saldoInicial\": 100.00\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/cuentas"
+      }
+    },
+    {
+      "name": "03 Abrir cuenta sin saldo",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titular\": \"Bea Ruiz\",\n  \"saldoInicial\": 0\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/cuentas"
+      }
+    },
+    {
+      "name": "04 Abrir con titular vacío",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titular\": \"\",\n  \"saldoInicial\": 50\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/cuentas"
+      }
+    },
+    {
+      "name": "05 Consultar cuenta 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/cuentas/1"
+      }
+    },
+    {
+      "name": "06 Consultar cuenta inexistente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/cuentas/99"
+      }
+    },
+    {
+      "name": "07 Actualizar titular",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titular\": \"Ana María López\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/cuentas/1"
+      }
+    },
+    {
+      "name": "08 Actualizar con titular vacío",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titular\": \"  \"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/cuentas/1"
+      }
+    },
+    {
+      "name": "09 Actualizar cuenta inexistente",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titular\": \"Cliente inexistente\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/cuentas/99"
+      }
+    },
+    {
+      "name": "10 Cerrar cuenta con saldo",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/cuentas/1"
+      }
+    },
+    {
+      "name": "11 Cerrar cuenta sin saldo",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/cuentas/2"
+      }
+    },
+    {
+      "name": "12 Cerrar cuenta inexistente",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/cuentas/99"
+      }
+    }
+  ],
   "variable": [
     {
       "key": "baseUrl",
