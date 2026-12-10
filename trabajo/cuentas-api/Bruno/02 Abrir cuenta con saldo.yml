@@ -1,0 +1,22 @@
+info:
+  name: 02 Abrir cuenta con saldo
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/cuentas"
+  body:
+    type: json
+    data: '{ "titular": "Ana López", "saldoInicial": 100.00 }'
+  auth:
+    type: basic
+    username: taller
+    password: taller123
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
