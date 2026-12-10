@@ -8,7 +8,7 @@ http:
   url: "{{baseUrl}}/cuentas/99"
   body:
     type: json
-    data: ""
+    data: '{"titular":"Maddy"}'
   auth: inherit
 
 settings:
