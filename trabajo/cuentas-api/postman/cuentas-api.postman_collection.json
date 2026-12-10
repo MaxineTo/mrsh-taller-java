@@ -1,4 +1,4 @@
-{
+  {
   "info": {
     "name": "cuentas-api",
     "description": "Colección del taller Java Full Practice. Variable baseUrl = http://localhost:8081. Los ids dependen del orden: después de reiniciar la aplicación, envía las peticiones en orden, de la 01 a la 12.",
