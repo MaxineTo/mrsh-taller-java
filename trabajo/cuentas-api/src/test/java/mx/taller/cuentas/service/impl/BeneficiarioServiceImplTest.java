@@ -1,0 +1,42 @@
+package mx.taller.cuentas.service.impl;
+
+import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import mx.taller.cuentas.model.Beneficiario;
+import mx.taller.cuentas.repository.BeneficiarioRepository;
+
+@ExtendWith(MockitoExtension.class)
+class BeneficiarioServiceImplTest {
+
+    @Mock
+    private BeneficiarioRepository beneficiarioRepository;
+
+    @InjectMocks
+    private BeneficiarioServiceImpl beneficiarioService;
+
+    @Test
+    @DisplayName("Crear un beneficiario válido lo guarda y lo devuelve")
+    void crearBeneficiarioValidoLoGuardaYLoDevuelve() {
+        when(beneficiarioRepository.save(any(Beneficiario.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Beneficiario resultado = beneficiarioService.crear("Mamá", "1234567890");
+
+        assertAll(
+                () -> assertEquals("Mamá", resultado.getAlias()),
+                () -> assertEquals("1234567890", resultado.getNumeroCuentaDestino()),
+                () -> assertTrue(resultado.isActivo()));
+        verify(beneficiarioRepository).save(any(Beneficiario.class));
+    }
+}
