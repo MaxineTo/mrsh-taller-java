@@ -5,10 +5,12 @@ public class Beneficiario {
     private Long id;
     private String alias;
     private String numeroCuentaDestino;
+    private boolean activo;
 
     public Beneficiario(String alias, String numeroCuentaDestino) {
         this.alias = alias;
         this.numeroCuentaDestino = numeroCuentaDestino;
+        this.activo = true;
     }
 
     public Long getId() {
@@ -21,5 +23,9 @@ public class Beneficiario {
 
     public String getNumeroCuentaDestino() {
         return numeroCuentaDestino;
+    }
+
+    public boolean isActivo() {
+        return activo;
     }
 }
