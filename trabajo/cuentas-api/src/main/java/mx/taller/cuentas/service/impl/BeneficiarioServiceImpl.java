@@ -24,4 +24,9 @@ public class BeneficiarioServiceImpl implements BeneficiarioService {
         Beneficiario beneficiario = new Beneficiario(alias, numeroCuentaDestino);
         return beneficiarioRepository.save(beneficiario);
     }
+
+    @Override
+    public Beneficiario buscarPorId(Long id) {
+        return beneficiarioRepository.findById(id).orElseThrow();
+    }
 }
