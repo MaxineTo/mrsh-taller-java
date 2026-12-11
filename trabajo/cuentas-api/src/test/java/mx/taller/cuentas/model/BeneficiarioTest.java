@@ -3,6 +3,7 @@ package mx.taller.cuentas.model;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -24,5 +25,11 @@ class BeneficiarioTest {
                 () -> assertEquals("Mamá", beneficiario.getAlias()),
                 () -> assertEquals("1234567890", beneficiario.getNumeroCuentaDestino()),
                 () -> assertNull(beneficiario.getId()));
+    }
+
+    @Test
+    @DisplayName("Un beneficiario nuevo nace activo")
+    void beneficiarioNuevoNaceActivo() {
+        assertTrue(beneficiario.isActivo());
     }
 }
