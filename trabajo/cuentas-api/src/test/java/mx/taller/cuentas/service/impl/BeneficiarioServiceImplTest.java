@@ -88,4 +88,21 @@ class BeneficiarioServiceImplTest {
 
         assertSame(esperados, resultado);
     }
+
+    @Test
+    @DisplayName("Actualizar modifica y guarda el beneficiario existente")
+    void actualizarModificaYGuardaElBeneficiario() {
+        Beneficiario existente = new Beneficiario("Mamá", "1234567890");
+        when(beneficiarioRepository.findById(7L)).thenReturn(Optional.of(existente));
+        when(beneficiarioRepository.save(existente)).thenReturn(existente);
+
+        Beneficiario resultado = beneficiarioService.actualizar(7L, "Trabajo", "0987654321", false);
+
+        assertAll(
+                () -> assertSame(existente, resultado),
+                () -> assertEquals("Trabajo", resultado.getAlias()),
+                () -> assertEquals("0987654321", resultado.getNumeroCuentaDestino()),
+                () -> assertEquals(false, resultado.isActivo()));
+        verify(beneficiarioRepository).save(existente);
+    }
 }
