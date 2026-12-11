@@ -71,4 +71,20 @@ class BeneficiarioResourceTest {
         assertSame(beneficiario, response.getEntity());
         verify(beneficiarioService).crear("Mamá", "1234567890");
     }
+
+    @Test
+    void actualizarResponde200ConElBeneficiarioActualizado() {
+        BeneficiarioRequestDto request = new BeneficiarioRequestDto();
+        request.setAlias("Trabajo");
+        request.setNumeroCuentaDestino("0987654321");
+        request.setActivo(false);
+        Beneficiario actualizado = new Beneficiario("Trabajo", "0987654321");
+        when(beneficiarioService.actualizar(7L, "Trabajo", "0987654321", false)).thenReturn(actualizado);
+
+        Response response = beneficiarioResource.actualizar(7L, request);
+
+        assertEquals(200, response.getStatus());
+        assertSame(actualizado, response.getEntity());
+        verify(beneficiarioService).actualizar(7L, "Trabajo", "0987654321", false);
+    }
 }
