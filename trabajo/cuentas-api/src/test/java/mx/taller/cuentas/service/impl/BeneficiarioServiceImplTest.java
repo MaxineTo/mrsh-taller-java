@@ -2,18 +2,20 @@ package mx.taller.cuentas.service.impl;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
-
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import static org.mockito.ArgumentMatchers.any;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.model.Beneficiario;
 import mx.taller.cuentas.repository.BeneficiarioRepository;
 
@@ -38,5 +40,14 @@ class BeneficiarioServiceImplTest {
                 () -> assertEquals("1234567890", resultado.getNumeroCuentaDestino()),
                 () -> assertTrue(resultado.isActivo()));
         verify(beneficiarioRepository).save(any(Beneficiario.class));
+    }
+
+    @Test
+    @DisplayName("Crear un beneficiario rechaza un número de cuenta que no tiene diez dígitos")
+    void crearBeneficiarioConNumeroDestinoInvalidoLanzaExcepcion() {
+        assertThrows(DatoInvalidoException.class,
+                () -> beneficiarioService.crear("Mamá", "123456789"));
+
+        verify(beneficiarioRepository, never()).save(any(Beneficiario.class));
     }
 }
