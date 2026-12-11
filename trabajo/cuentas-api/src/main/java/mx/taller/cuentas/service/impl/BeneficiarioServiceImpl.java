@@ -1,5 +1,7 @@
 package mx.taller.cuentas.service.impl;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import mx.taller.cuentas.exception.BeneficiarioNoEncontradoException;
@@ -30,5 +32,10 @@ public class BeneficiarioServiceImpl implements BeneficiarioService {
     public Beneficiario buscarPorId(Long id) {
         return beneficiarioRepository.findById(id)
                 .orElseThrow(() -> new BeneficiarioNoEncontradoException(id));
+    }
+
+    @Override
+    public List<Beneficiario> listar() {
+        return beneficiarioRepository.findAll();
     }
 }
