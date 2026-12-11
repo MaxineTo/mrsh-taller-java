@@ -121,4 +121,15 @@ class BeneficiarioServiceImplTest {
                 () -> assertEquals("1234567890", existente.getNumeroCuentaDestino()),
                 () -> assertTrue(existente.isActivo()));
     }
+
+    @Test
+    @DisplayName("Eliminar borra el beneficiario existente")
+    void eliminarBeneficiarioExistente() {
+        Beneficiario existente = new Beneficiario("Mamá", "1234567890");
+        when(beneficiarioRepository.findById(7L)).thenReturn(Optional.of(existente));
+
+        beneficiarioService.eliminar(7L);
+
+        verify(beneficiarioRepository).deleteById(7L);
+    }
 }
