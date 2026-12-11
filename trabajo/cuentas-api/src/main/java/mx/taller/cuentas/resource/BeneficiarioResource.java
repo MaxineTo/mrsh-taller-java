@@ -1,0 +1,31 @@
+package mx.taller.cuentas.resource;
+
+import java.util.List;
+
+import org.springframework.stereotype.Component;
+
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+import mx.taller.cuentas.model.Beneficiario;
+import mx.taller.cuentas.service.BeneficiarioService;
+
+@Component
+@Path("/beneficiarios")
+@Produces(MediaType.APPLICATION_JSON)
+public class BeneficiarioResource {
+
+    private final BeneficiarioService beneficiarioService;
+
+    public BeneficiarioResource(BeneficiarioService beneficiarioService) {
+        this.beneficiarioService = beneficiarioService;
+    }
+
+    @GET
+    public Response listar() {
+        List<Beneficiario> beneficiarios = beneficiarioService.listar();
+        return Response.ok(beneficiarios).build();
+    }
+}
