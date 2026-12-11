@@ -40,4 +40,16 @@ class BeneficiarioResourceTest {
         assertSame(beneficiarios, response.getEntity());
         verify(beneficiarioService).listar();
     }
+
+    @Test
+    void consultarResponde200ConElBeneficiario() {
+        Beneficiario beneficiario = new Beneficiario("Mamá", "1234567890");
+        when(beneficiarioService.buscarPorId(7L)).thenReturn(beneficiario);
+
+        Response response = beneficiarioResource.consultar(7L);
+
+        assertEquals(200, response.getStatus());
+        assertSame(beneficiario, response.getEntity());
+        verify(beneficiarioService).buscarPorId(7L);
+    }
 }
