@@ -32,4 +32,15 @@ class BeneficiarioTest {
     void beneficiarioNuevoNaceActivo() {
         assertTrue(beneficiario.isActivo());
     }
+
+    @Test
+    @DisplayName("Actualizar modifica alias, cuenta destino y estado")
+    void actualizarModificaSusDatos() {
+        beneficiario.actualizar("Trabajo", "0987654321", false);
+
+        assertAll(
+                () -> assertEquals("Trabajo", beneficiario.getAlias()),
+                () -> assertEquals("0987654321", beneficiario.getNumeroCuentaDestino()),
+                () -> assertEquals(false, beneficiario.isActivo()));
+    }
 }
