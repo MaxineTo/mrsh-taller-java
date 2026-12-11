@@ -13,6 +13,12 @@ public class Beneficiario {
         this.activo = true;
     }
 
+    public void actualizar(String alias, String numeroCuentaDestino, boolean activo) {
+        this.alias = alias;
+        this.numeroCuentaDestino = numeroCuentaDestino;
+        this.activo = activo;
+    }
+
     public Long getId() {
         return id;
     }
