@@ -87,4 +87,12 @@ class BeneficiarioResourceTest {
         assertSame(actualizado, response.getEntity());
         verify(beneficiarioService).actualizar(7L, "Trabajo", "0987654321", false);
     }
+
+    @Test
+    void eliminarResponde204() {
+        Response response = beneficiarioResource.eliminar(7L);
+
+        assertEquals(204, response.getStatus());
+        verify(beneficiarioService).eliminar(7L);
+    }
 }
