@@ -6,6 +6,7 @@ import org.springframework.stereotype.Component;
 
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -27,5 +28,12 @@ public class BeneficiarioResource {
     public Response listar() {
         List<Beneficiario> beneficiarios = beneficiarioService.listar();
         return Response.ok(beneficiarios).build();
+    }
+
+    @GET
+    @Path("/{id}")
+    public Response consultar(@PathParam("id") Long id) {
+        Beneficiario beneficiario = beneficiarioService.buscarPorId(id);
+        return Response.ok(beneficiario).build();
     }
 }
