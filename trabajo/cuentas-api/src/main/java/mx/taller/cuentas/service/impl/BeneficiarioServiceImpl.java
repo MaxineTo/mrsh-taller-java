@@ -38,4 +38,11 @@ public class BeneficiarioServiceImpl implements BeneficiarioService {
     public List<Beneficiario> listar() {
         return beneficiarioRepository.findAll();
     }
+
+    @Override
+    public Beneficiario actualizar(Long id, String alias, String numeroCuentaDestino, boolean activo) {
+        Beneficiario beneficiario = buscarPorId(id);
+        beneficiario.actualizar(alias, numeroCuentaDestino, activo);
+        return beneficiarioRepository.save(beneficiario);
+    }
 }

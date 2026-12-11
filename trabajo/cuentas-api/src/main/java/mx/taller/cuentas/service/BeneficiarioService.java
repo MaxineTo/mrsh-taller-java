@@ -11,4 +11,6 @@ public interface BeneficiarioService {
     Beneficiario buscarPorId(Long id);
 
     List<Beneficiario> listar();
+
+    Beneficiario actualizar(Long id, String alias, String numeroCuentaDestino, boolean activo);
 }
