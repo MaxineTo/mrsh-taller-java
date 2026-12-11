@@ -105,4 +105,20 @@ class BeneficiarioServiceImplTest {
                 () -> assertEquals(false, resultado.isActivo()));
         verify(beneficiarioRepository).save(existente);
     }
+
+    @Test
+    @DisplayName("Actualizar rechaza un número de destino inválido sin cambiar el beneficiario")
+    void actualizarConNumeroDestinoInvalidoLanzaExcepcion() {
+        Beneficiario existente = new Beneficiario("Mamá", "1234567890");
+        when(beneficiarioRepository.findById(7L)).thenReturn(Optional.of(existente));
+
+        assertThrows(DatoInvalidoException.class,
+                () -> beneficiarioService.actualizar(7L, "Trabajo", "123456789", false));
+
+        verify(beneficiarioRepository, never()).save(any(Beneficiario.class));
+        assertAll(
+                () -> assertEquals("Mamá", existente.getAlias()),
+                () -> assertEquals("1234567890", existente.getNumeroCuentaDestino()),
+                () -> assertTrue(existente.isActivo()));
+    }
 }
