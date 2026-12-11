@@ -1,5 +1,6 @@
 package mx.taller.cuentas.service.impl;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
@@ -73,5 +74,18 @@ class BeneficiarioServiceImplTest {
 
         assertThrows(RecursoNoEncontradoException.class,
                 () -> beneficiarioService.buscarPorId(99L));
+    }
+
+    @Test
+    @DisplayName("Listar devuelve los beneficiarios del repositorio")
+    void listarDevuelveLosBeneficiariosDelRepositorio() {
+        List<Beneficiario> esperados = List.of(
+                new Beneficiario("Mamá", "1234567890"),
+                new Beneficiario("Trabajo", "0987654321"));
+        when(beneficiarioRepository.findAll()).thenReturn(esperados);
+
+        List<Beneficiario> resultado = beneficiarioService.listar();
+
+        assertSame(esperados, resultado);
     }
 }
