@@ -1,7 +1,10 @@
 package mx.taller.cuentas.service.impl;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.DisplayName;
@@ -49,5 +52,16 @@ class BeneficiarioServiceImplTest {
                 () -> beneficiarioService.crear("Mamá", "123456789"));
 
         verify(beneficiarioRepository, never()).save(any(Beneficiario.class));
+    }
+
+    @Test
+    @DisplayName("Buscar por id devuelve el beneficiario encontrado")
+    void buscarPorIdDevuelveElBeneficiarioEncontrado() {
+        Beneficiario esperado = new Beneficiario("Mamá", "1234567890");
+        when(beneficiarioRepository.findById(7L)).thenReturn(Optional.of(esperado));
+
+        Beneficiario resultado = beneficiarioService.buscarPorId(7L);
+
+        assertSame(esperado, resultado);
     }
 }
