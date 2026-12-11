@@ -22,6 +22,7 @@ public class CuentaRepositoryTest {
 	private final TestEntityManager entityManager;
 
 	@Autowired
+        @SuppressWarnings("unused")
 	CuentaRepositoryTest(CuentaRepository cuentaRepository, TestEntityManager entityManager) {
 		this.cuentaRepository = cuentaRepository;
 		this.entityManager = entityManager;

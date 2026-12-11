@@ -3,7 +3,6 @@ package mx.taller.cuentas.service;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +16,7 @@ class NumeroCuentaServiceContextTest {
     private final NumeroCuentaService numeroCuentaService;
 
     @Autowired
+    @SuppressWarnings("unused")
     NumeroCuentaServiceContextTest(NumeroCuentaService numeroCuentaService) {
         this.numeroCuentaService = numeroCuentaService;
     }
