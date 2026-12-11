@@ -2,6 +2,7 @@ package mx.taller.cuentas.resources;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -14,6 +15,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import jakarta.ws.rs.core.Response;
+import mx.taller.cuentas.dto.BeneficiarioRequestDto;
 import mx.taller.cuentas.model.Beneficiario;
 import mx.taller.cuentas.resource.BeneficiarioResource;
 import mx.taller.cuentas.service.BeneficiarioService;
@@ -51,5 +53,22 @@ class BeneficiarioResourceTest {
         assertEquals(200, response.getStatus());
         assertSame(beneficiario, response.getEntity());
         verify(beneficiarioService).buscarPorId(7L);
+    }
+
+    @Test
+    void crearResponde201ConLocation() {
+        BeneficiarioRequestDto request = new BeneficiarioRequestDto();
+        request.setAlias("Mamá");
+        request.setNumeroCuentaDestino("1234567890");
+        Beneficiario beneficiario = mock(Beneficiario.class);
+        when(beneficiario.getId()).thenReturn(21L);
+        when(beneficiarioService.crear("Mamá", "1234567890")).thenReturn(beneficiario);
+
+        Response response = beneficiarioResource.crear(request);
+
+        assertEquals(201, response.getStatus());
+        assertEquals("/beneficiarios/21", response.getLocation().getPath());
+        assertSame(beneficiario, response.getEntity());
+        verify(beneficiarioService).crear("Mamá", "1234567890");
     }
 }
