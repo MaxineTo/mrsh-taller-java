@@ -13,4 +13,6 @@ public interface BeneficiarioService {
     List<Beneficiario> listar();
 
     Beneficiario actualizar(Long id, String alias, String numeroCuentaDestino, boolean activo);
+
+    void eliminar(Long id);
 }

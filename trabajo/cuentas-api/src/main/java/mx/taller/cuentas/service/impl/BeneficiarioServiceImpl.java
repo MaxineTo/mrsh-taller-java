@@ -50,4 +50,10 @@ public class BeneficiarioServiceImpl implements BeneficiarioService {
         beneficiario.actualizar(alias, numeroCuentaDestino, activo);
         return beneficiarioRepository.save(beneficiario);
     }
+
+    @Override
+    public void eliminar(Long id) {
+        buscarPorId(id);
+        beneficiarioRepository.deleteById(id);
+    }
 }
