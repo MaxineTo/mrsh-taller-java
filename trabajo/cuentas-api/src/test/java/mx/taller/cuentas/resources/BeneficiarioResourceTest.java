@@ -1,21 +1,22 @@
 package mx.taller.cuentas.resources;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
-
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import jakarta.ws.rs.core.Response;
 import mx.taller.cuentas.dto.BeneficiarioRequestDto;
+import mx.taller.cuentas.exception.BeneficiarioNoEncontradoException;
 import mx.taller.cuentas.model.Beneficiario;
 import mx.taller.cuentas.resource.BeneficiarioResource;
 import mx.taller.cuentas.service.BeneficiarioService;
@@ -53,6 +54,19 @@ class BeneficiarioResourceTest {
         assertEquals(200, response.getStatus());
         assertSame(beneficiario, response.getEntity());
         verify(beneficiarioService).buscarPorId(7L);
+    }
+
+    @Test
+    void consultarPropagaExcepcionCuandoNoExiste() {
+        BeneficiarioNoEncontradoException exception = new BeneficiarioNoEncontradoException(99L);
+        when(beneficiarioService.buscarPorId(99L)).thenThrow(exception);
+
+        BeneficiarioNoEncontradoException resultado = assertThrows(
+                BeneficiarioNoEncontradoException.class,
+                () -> beneficiarioResource.consultar(99L));
+
+        assertSame(exception, resultado);
+        verify(beneficiarioService).buscarPorId(99L);
     }
 
     @Test
