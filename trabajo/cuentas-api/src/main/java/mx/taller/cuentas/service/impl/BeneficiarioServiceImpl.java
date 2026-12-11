@@ -21,11 +21,15 @@ public class BeneficiarioServiceImpl implements BeneficiarioService {
 
     @Override
     public Beneficiario crear(String alias, String numeroCuentaDestino) {
+        validarNumeroCuentaDestino(numeroCuentaDestino);
+        Beneficiario beneficiario = new Beneficiario(alias, numeroCuentaDestino);
+        return beneficiarioRepository.save(beneficiario);
+    }
+
+    private static void validarNumeroCuentaDestino(String numeroCuentaDestino) {
         if (numeroCuentaDestino == null || !numeroCuentaDestino.matches("\\d{10}")) {
             throw new DatoInvalidoException("El número de cuenta destino debe tener exactamente 10 dígitos");
         }
-        Beneficiario beneficiario = new Beneficiario(alias, numeroCuentaDestino);
-        return beneficiarioRepository.save(beneficiario);
     }
 
     @Override
@@ -42,6 +46,7 @@ public class BeneficiarioServiceImpl implements BeneficiarioService {
     @Override
     public Beneficiario actualizar(Long id, String alias, String numeroCuentaDestino, boolean activo) {
         Beneficiario beneficiario = buscarPorId(id);
+        validarNumeroCuentaDestino(numeroCuentaDestino);
         beneficiario.actualizar(alias, numeroCuentaDestino, activo);
         return beneficiarioRepository.save(beneficiario);
     }
