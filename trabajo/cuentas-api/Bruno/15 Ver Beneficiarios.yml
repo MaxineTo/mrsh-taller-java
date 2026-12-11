@@ -1,0 +1,16 @@
+info:
+  name: 15 Ver Beneficiarios
+  type: http
+  seq: 15
+
+http:
+  method: GET
+  url: "{{baseUrl}}/beneficiarios"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

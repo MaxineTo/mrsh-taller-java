@@ -1,0 +1,317 @@
+opencollection: 1.0.0
+info:
+  name: cuentas-api
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ''
+      port: ''
+      auth:
+        username: ''
+        password: ''
+      bypassProxy: ''
+  environments:
+    - name: local
+      variables:
+        - name: baseUrl
+          value: http://localhost:8081
+items:
+  - info:
+      name: 01 Listar cuentas
+      type: http
+      seq: 2
+    http:
+      method: GET
+      url: '{{baseUrl}}/cuentas'
+      auth:
+        type: basic
+        username: taller
+        password: taller123
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: 02 Abrir cuenta con saldo
+      type: http
+      seq: 2
+    http:
+      method: POST
+      url: '{{baseUrl}}/cuentas'
+      body:
+        type: json
+        data: '{ "titular": "Ana López", "saldoInicial": 100.00 }'
+      auth:
+        type: basic
+        username: taller
+        password: taller123
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: 03 Abrir cuenta sin saldo
+      type: http
+      seq: 3
+    http:
+      method: POST
+      url: '{{baseUrl}}/cuentas'
+      body:
+        type: json
+        data: '{ "titular": "Bea Ruiz", "saldoInicial": 0 }'
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: 04 Abrir con titular vacío
+      type: http
+      seq: 4
+    http:
+      method: POST
+      url: '{{baseUrl}}/cuentas'
+      body:
+        type: json
+        data: '{ "titular": "", "saldoInicial": 50 }'
+      auth:
+        type: basic
+        username: taller
+        password: taller123
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: 05 Consultar cuenta 1
+      type: http
+      seq: 5
+    http:
+      method: GET
+      url: '{{baseUrl}}/cuentas/1'
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: 06 Consultar cuenta inexistente
+      type: http
+      seq: 6
+    http:
+      method: GET
+      url: '{{baseUrl}}/cuentas/99'
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: 07 Actualizar titular
+      type: http
+      seq: 7
+    http:
+      method: PUT
+      url: '{{baseUrl}}/cuentas/1'
+      body:
+        type: json
+        data: '{ "titular": "Ana María López" }'
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: 08 Actualizar con titular vacío
+      type: http
+      seq: 8
+    http:
+      method: PUT
+      url: '{{baseUrl}}/cuentas/1'
+      body:
+        type: json
+        data: '{ "titular": "  " }'
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: 09 Actualizar cuenta inexistente
+      type: http
+      seq: 9
+    http:
+      method: PUT
+      url: '{{baseUrl}}/cuentas/99'
+      body:
+        type: json
+        data: '{"titular":"Maddy"}'
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: 10 Cerrar cuenta con saldo
+      type: http
+      seq: 10
+    http:
+      method: DELETE
+      url: '{{baseUrl}}/cuentas/1'
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: 11 Cerrar cuenta sin saldo
+      type: http
+      seq: 11
+    http:
+      method: DELETE
+      url: '{{baseUrl}}/cuentas/2'
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: 12 Cerrar cuenta inexistente
+      type: http
+      seq: 12
+    http:
+      method: DELETE
+      url: '{{baseUrl}}/cuentas/99'
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: 13 Listar sin credenciales
+      type: http
+      seq: 13
+    http:
+      method: GET
+      url: '{{baseUrl}}/cuentas'
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: 14 Abrir con contraseña incorrecta
+      type: http
+      seq: 14
+    http:
+      method: POST
+      url: '{{baseUrl}}/cuentas'
+      body:
+        type: json
+        data: '{ "titular": "Carla Díaz", "saldoInicial": 10 '
+      auth:
+        type: basic
+        username: taller
+        password: taller123
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: 15 Ver Beneficiarios
+      type: http
+      seq: 15
+    http:
+      method: GET
+      url: '{{baseUrl}}/beneficiarios'
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: 16 Agrega un beneficiario
+      type: http
+      seq: 16
+    http:
+      method: POST
+      url: '{{baseUrl}}/beneficiarios'
+      body:
+        type: json
+        data: |-
+          {
+            "alias": "Mamá",
+            "numeroCuentaDestino": "1234567890"
+          }
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: 17 Agrega una cuenta invalida
+      type: http
+      seq: 17
+    http:
+      method: POST
+      url: ''
+      body:
+        type: json
+        data: |-
+          {
+            "alias": "Cuenta inválida",
+            "numeroCuentaDestino": "123456789"
+          }
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+request:
+  auth:
+    type: basic
+    username: taller
+    password: taller123
+bundled: true
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
+    exportedAt: '2026-12-11T17:47:22.749Z'
+    exportedUsing: Bruno

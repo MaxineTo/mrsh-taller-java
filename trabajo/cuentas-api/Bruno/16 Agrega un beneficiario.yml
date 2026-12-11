@@ -1,0 +1,23 @@
+info:
+  name: 16 Agrega un beneficiario
+  type: http
+  seq: 16
+
+http:
+  method: POST
+  url: "{{baseUrl}}/beneficiarios"
+  body:
+    type: json
+    data: |-
+      {
+        "alias": "Mamá",
+        "numeroCuentaDestino": "1234567890"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
