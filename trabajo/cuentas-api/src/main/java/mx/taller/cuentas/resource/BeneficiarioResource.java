@@ -10,6 +10,7 @@ import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -48,5 +49,14 @@ public class BeneficiarioResource {
                 request.getAlias(), request.getNumeroCuentaDestino());
         URI location = URI.create("/beneficiarios/" + beneficiario.getId());
         return Response.created(location).entity(beneficiario).build();
+    }
+
+    @PUT
+    @Path("/{id}")
+    @Consumes(MediaType.APPLICATION_JSON)
+    public Response actualizar(@PathParam("id") Long id, BeneficiarioRequestDto request) {
+        Beneficiario beneficiario = beneficiarioService.actualizar(id, request.getAlias(),
+                request.getNumeroCuentaDestino(), request.isActivo());
+        return Response.ok(beneficiario).build();
     }
 }

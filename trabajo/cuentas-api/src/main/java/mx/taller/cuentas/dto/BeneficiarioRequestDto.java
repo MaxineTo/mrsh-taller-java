@@ -9,4 +9,5 @@ public class BeneficiarioRequestDto {
 
     private String alias;
     private String numeroCuentaDestino;
+    private boolean activo;
 }
