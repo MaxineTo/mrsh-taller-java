@@ -130,12 +130,104 @@
         "header": [],
         "url": "{{baseUrl}}/cuentas/99"
       }
+    },
+    {
+      "name": "Beneficiarios",
+      "auth": {
+        "type": "basic",
+        "basic": [
+          { "key": "username", "value": "taller", "type": "string" },
+          { "key": "password", "value": "taller123", "type": "string" }
+        ]
+      },
+      "item": [
+        {
+          "name": "01 Listar beneficiarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/beneficiarios"
+          }
+        },
+        {
+          "name": "02 Crear beneficiario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const location = pm.response.headers.get('Location');",
+                  "pm.collectionVariables.set('beneficiarioId', location.substring(location.lastIndexOf('/') + 1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alias\": \"Mamá\",\n  \"numeroCuentaDestino\": \"1234567890\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/beneficiarios"
+          }
+        },
+        {
+          "name": "03 Crear beneficiario con cuenta inválida",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alias\": \"Cuenta inválida\",\n  \"numeroCuentaDestino\": \"123456789\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/beneficiarios"
+          }
+        },
+        {
+          "name": "04 Consultar beneficiario creado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/beneficiarios/{{beneficiarioId}}"
+          }
+        },
+        {
+          "name": "05 Actualizar beneficiario",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alias\": \"Trabajo\",\n  \"numeroCuentaDestino\": \"0987654321\",\n  \"activo\": false\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/beneficiarios/{{beneficiarioId}}"
+          }
+        },
+        {
+          "name": "06 Eliminar beneficiario",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/beneficiarios/{{beneficiarioId}}"
+          }
+        }
+      ]
     }
   ],
   "variable": [
     {
       "key": "baseUrl",
       "value": "http://localhost:8081",
+      "type": "string"
+    },
+    {
+      "key": "beneficiarioId",
+      "value": "1",
       "type": "string"
     }
   ]
