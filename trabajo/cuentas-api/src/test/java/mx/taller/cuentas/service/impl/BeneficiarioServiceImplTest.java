@@ -19,6 +19,7 @@ import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import mx.taller.cuentas.exception.DatoInvalidoException;
+import mx.taller.cuentas.exception.RecursoNoEncontradoException;
 import mx.taller.cuentas.model.Beneficiario;
 import mx.taller.cuentas.repository.BeneficiarioRepository;
 
@@ -63,5 +64,14 @@ class BeneficiarioServiceImplTest {
         Beneficiario resultado = beneficiarioService.buscarPorId(7L);
 
         assertSame(esperado, resultado);
+    }
+
+    @Test
+    @DisplayName("Buscar por id inexistente lanza excepción de recurso no encontrado")
+    void buscarPorIdInexistenteLanzaExcepcion() {
+        when(beneficiarioRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(RecursoNoEncontradoException.class,
+                () -> beneficiarioService.buscarPorId(99L));
     }
 }
