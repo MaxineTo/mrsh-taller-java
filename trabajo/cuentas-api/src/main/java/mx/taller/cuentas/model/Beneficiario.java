@@ -1,11 +1,22 @@
 package mx.taller.cuentas.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
 public class Beneficiario {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String alias;
     private String numeroCuentaDestino;
     private boolean activo;
+
+    protected Beneficiario() {
+    }
 
     public Beneficiario(String alias, String numeroCuentaDestino) {
         this.alias = alias;
